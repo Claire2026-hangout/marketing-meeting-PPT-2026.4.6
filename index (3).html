@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 市场增长策略对齐会 · 4.13-4.15</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              850: '#1a1d23',
+              950: '#0e1015',
+            },
+            accent: {
+              green:  '#10b981',
+              greenL: '#34d399',
+              greenD: '#059669',
+              blue:   '#3b82f6',
+              blueL:  '#60a5fa',
+              blueD:  '#2563eb',
+              yellow: '#f59e0b',
+              yellowL:'#fbbf24',
+              yellowD:'#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-snap-type: y mandatory; overflow-y: scroll; }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-number {
+      position: absolute;
+      bottom: 2rem;
+      right: 3rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #10b981, #3b82f6);
+      z-index: 100;
+      transition: width 0.3s ease;
+    }
+
+    .nav-dots {
+      position: fixed;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .nav-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.4);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .nav-dot.active {
+      background: #10b981;
+      border-color: #10b981;
+      transform: scale(1.3);
+    }
+    .nav-dot.dark-ctx { border-color: rgba(255,255,255,0.4); }
+    .nav-dot.light-ctx { border-color: rgba(0,0,0,0.2); }
+    .nav-dot.active.light-ctx,
+    .nav-dot.active.dark-ctx { border-color: #10b981; }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up-delay-1 { transition-delay: 0.12s; }
+    .fade-up-delay-2 { transition-delay: 0.24s; }
+    .fade-up-delay-3 { transition-delay: 0.36s; }
+    .fade-up-delay-4 { transition-delay: 0.48s; }
+    .fade-up-delay-5 { transition-delay: 0.60s; }
+
+    .glass-card {
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .float-anim { animation: float 6s ease-in-out infinite; }
+    .float-anim-slow { animation: float 8s ease-in-out infinite; }
+
+    .person-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .illust { pointer-events: none; user-select: none; }
+
+    @media print {
+      html { scroll-snap-type: none; }
+      .slide { page-break-after: always; height: auto; min-height: 100vh; }
+      .nav-dots, .progress-bar, .illust { display: none; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+  <nav class="nav-dots" id="navDots"></nav>
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <section class="slide bg-slate-950 text-white flex items-center justify-center grid-bg" data-slide="0" data-ctx="dark">
+    <div class="absolute inset-0">
+      <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-accent-green/10 blur-[120px]"></div>
+      <div class="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] rounded-full bg-accent-blue/8 blur-[100px]"></div>
+      <div class="absolute top-1/2 right-1/3 w-[300px] h-[300px] rounded-full bg-accent-yellow/6 blur-[100px]"></div>
+    </div>
+
+    <!-- Illustration: abstract connected nodes -->
+    <div class="illust absolute right-12 top-1/2 -translate-y-1/2 opacity-[0.12] hidden lg:block">
+      <svg width="320" height="320" viewBox="0 0 320 320" fill="none">
+        <circle cx="160" cy="60" r="28" stroke="#10b981" stroke-width="2"/>
+        <circle cx="60" cy="200" r="22" stroke="#3b82f6" stroke-width="2"/>
+        <circle cx="260" cy="200" r="22" stroke="#f59e0b" stroke-width="2"/>
+        <circle cx="160" cy="280" r="18" stroke="#10b981" stroke-width="2"/>
+        <line x1="160" y1="88" x2="60" y2="178" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <line x1="160" y1="88" x2="260" y2="178" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <line x1="60" y1="222" x2="160" y2="262" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <line x1="260" y1="222" x2="160" y2="262" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <circle cx="160" cy="60" r="6" fill="#10b981"/>
+        <circle cx="60" cy="200" r="5" fill="#3b82f6"/>
+        <circle cx="260" cy="200" r="5" fill="#f59e0b"/>
+        <circle cx="160" cy="280" r="4" fill="#10b981"/>
+        <text x="160" y="65" text-anchor="middle" fill="#10b981" font-size="14" font-weight="600">市</text>
+        <text x="60" y="205" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="600">产</text>
+        <text x="260" y="205" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="600">研</text>
+      </svg>
+    </div>
+
+    <div class="relative z-10 text-center max-w-4xl px-8">
+      <div class="fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent-green/30 bg-accent-green/10 text-accent-greenL text-sm font-medium mb-8 tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-accent-green inline-block"></span>
+          内部会议 &middot; 机密
+        </div>
+      </div>
+      <h1 class="fade-up fade-up-delay-1 text-5xl md:text-7xl font-bold tracking-tight leading-tight mb-6">
+        2026<br />
+        <span class="bg-gradient-to-r from-accent-green via-accent-blue to-accent-yellow bg-clip-text text-transparent">市场增长策略对齐会</span>
+      </h1>
+      <p class="fade-up fade-up-delay-2 text-lg text-white/45 max-w-2xl mx-auto leading-relaxed mb-4">
+        促进市场与产研团队的交流协同，打通双向反馈<br/>推动市场团队内部深化思考，提升营销效率
+      </p>
+      <div class="fade-up fade-up-delay-3 flex items-center justify-center gap-8 text-sm text-white/35 mt-10">
+        <span>4月13日 - 4月15日</span>
+        <span class="w-1 h-1 rounded-full bg-white/20"></span>
+        <span>三日闭门工作会</span>
+      </div>
+    </div>
+
+    <div class="slide-number text-white/20">01 / 08</div>
+  </section>
+
+  <!-- ==================== SLIDE 2: PURPOSE ==================== -->
+  <section class="slide bg-white text-gray-900 flex items-center" data-slide="1" data-ctx="light">
+    <!-- Illustration: target / bullseye -->
+    <div class="illust absolute right-8 bottom-8 opacity-[0.06] hidden lg:block">
+      <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
+        <circle cx="130" cy="130" r="120" stroke="#10b981" stroke-width="2"/>
+        <circle cx="130" cy="130" r="85" stroke="#3b82f6" stroke-width="2"/>
+        <circle cx="130" cy="130" r="50" stroke="#f59e0b" stroke-width="2"/>
+        <circle cx="130" cy="130" r="15" fill="#10b981"/>
+        <line x1="20" y1="50" x2="115" y2="125" stroke="#10b981" stroke-width="2"/>
+        <polygon points="115,125 105,108 120,115" fill="#10b981"/>
+      </svg>
+    </div>
+
+    <div class="w-full max-w-6xl mx-auto px-12 md:px-20">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="fade-up w-8 h-[2px] bg-accent-green"></span>
+        <p class="fade-up text-sm font-semibold text-accent-greenD tracking-widest uppercase">Purpose</p>
+      </div>
+      <h2 class="fade-up fade-up-delay-1 text-4xl md:text-5xl font-bold tracking-tight mb-12">会议目的</h2>
+
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <div class="space-y-8">
+          <div class="fade-up fade-up-delay-1 flex items-start gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-green-50 text-accent-green flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg mb-1">打通双向反馈</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">促进市场与产研团队的交流协同，建立常态化沟通机制</p>
+            </div>
+          </div>
+          <div class="fade-up fade-up-delay-2 flex items-start gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-50 text-accent-blue flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg mb-1">深化产品理解</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">加深对各产线产品的认知，把握竞争格局与差异化优势</p>
+            </div>
+          </div>
+          <div class="fade-up fade-up-delay-3 flex items-start gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-yellow-50 text-accent-yellow flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg mb-1">更新营销方向</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">对齐 2026 年营销方向和打法，明确增长策略与关键路径</p>
+            </div>
+          </div>
+          <div class="fade-up fade-up-delay-4 flex items-start gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-green-50 text-accent-greenD flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg mb-1">提升营销效率</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">推动市场团队内部深化思考，从线索获取到转化的全链路优化</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-up fade-up-delay-3">
+          <div class="rounded-2xl border border-gray-100 p-8 bg-gray-50/60">
+            <h3 class="font-bold text-lg mb-5 text-accent-greenD">核心议题</h3>
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-accent-green text-white flex items-center justify-center text-sm font-bold">1</span>
+                <span class="text-gray-700 font-medium">如何扩大线索来源？</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-accent-blue text-white flex items-center justify-center text-sm font-bold">2</span>
+                <span class="text-gray-700 font-medium">如何提升线索转化率？</span>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-200">
+              <p class="text-xs text-gray-400 uppercase tracking-widest font-semibold mb-3">预期输出</p>
+              <p class="text-sm text-gray-500 leading-relaxed">各产线营销推广核心策略：目标客户 / 核心卖点 / 重点场景 / 获客路径 / 转化动作 / 2026 重点动作 / Owner + Timeline</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-number text-gray-300">02 / 08</div>
+  </section>
+
+  <!-- ==================== SLIDE 3: AGENDA OVERVIEW ==================== -->
+  <section class="slide bg-slate-950 text-white flex items-center grid-bg" data-slide="2" data-ctx="dark">
+    <div class="absolute inset-0">
+      <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-accent-blue/6 blur-[140px]"></div>
+    </div>
+
+    <!-- Illustration: calendar / timeline -->
+    <div class="illust absolute left-8 top-16 opacity-[0.08] hidden lg:block float-anim-slow">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <rect x="10" y="25" width="100" height="85" rx="12" stroke="#3b82f6" stroke-width="2"/>
+        <line x1="10" y1="50" x2="110" y2="50" stroke="#3b82f6" stroke-width="2"/>
+        <rect x="35" y="10" width="4" height="25" rx="2" fill="#3b82f6"/>
+        <rect x="80" y="10" width="4" height="25" rx="2" fill="#3b82f6"/>
+        <circle cx="40" cy="70" r="6" fill="#10b981"/>
+        <circle cx="60" cy="70" r="6" fill="#f59e0b"/>
+        <circle cx="80" cy="70" r="6" fill="#3b82f6"/>
+        <text x="40" y="95" text-anchor="middle" fill="#10b981" font-size="9" font-weight="600">13</text>
+        <text x="60" y="95" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="600">14</text>
+        <text x="80" y="95" text-anchor="middle" fill="#3b82f6" font-size="9" font-weight="600">15</text>
+      </svg>
+    </div>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-12 md:px-20">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="fade-up w-8 h-[2px] bg-accent-green"></span>
+        <p class="fade-up text-sm font-semibold text-accent-greenL tracking-widest uppercase">Agenda</p>
+      </div>
+      <h2 class="fade-up fade-up-delay-1 text-4xl md:text-5xl font-bold tracking-tight mb-14">三日议程总览</h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Day 1 -->
+        <div class="fade-up fade-up-delay-1">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="relative">
+              <div class="w-4 h-4 rounded-full bg-accent-green"></div>
+              <div class="absolute inset-0 rounded-full bg-accent-green/40 pulse-ring"></div>
+            </div>
+            <span class="text-sm text-accent-greenL font-semibold tracking-widest">DAY 1</span>
+          </div>
+          <div class="glass-card rounded-2xl p-6 h-full border-accent-green/10">
+            <p class="text-xs text-accent-greenL font-semibold tracking-widest mb-2">4月13日 · 周日</p>
+            <h3 class="text-xl font-bold mb-4">市场内部对齐</h3>
+            <!-- Mini illustration -->
+            <div class="flex justify-center mb-4 opacity-30">
+              <svg width="80" height="50" viewBox="0 0 80 50" fill="none">
+                <circle cx="25" cy="18" r="8" stroke="#10b981" stroke-width="1.5"/>
+                <circle cx="40" cy="18" r="8" stroke="#10b981" stroke-width="1.5"/>
+                <circle cx="55" cy="18" r="8" stroke="#10b981" stroke-width="1.5"/>
+                <path d="M10 42 C10 32 70 32 70 42" stroke="#10b981" stroke-width="1.5" fill="none"/>
+              </svg>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <span class="text-xs text-white/30 w-10 flex-shrink-0 pt-0.5">下午</span>
+                <p class="text-sm text-white/70">自由交流 · 内部对齐当前情况、基本判断、跨团队诉求</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-xs text-white/30 w-10 flex-shrink-0 pt-0.5">晚上</span>
+                <p class="text-sm text-white/70">市场团队内部团建</p>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/5">
+              <p class="text-xs text-white/30 mb-2">参与人</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="person-tag bg-accent-green/15 text-accent-greenL">Steven</span>
+                <span class="person-tag bg-accent-green/15 text-accent-greenL">Michele</span>
+                <span class="person-tag bg-accent-green/15 text-accent-greenL">Claire</span>
+                <span class="person-tag bg-accent-green/15 text-accent-greenL">Kaiyue</span>
+                <span class="person-tag bg-accent-green/15 text-accent-greenL">Valia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="fade-up fade-up-delay-2">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-4 h-4 rounded-full bg-accent-yellow"></div>
+            <span class="text-sm text-accent-yellowL font-semibold tracking-widest">DAY 2</span>
+          </div>
+          <div class="glass-card rounded-2xl p-6 h-full border-accent-yellow/20">
+            <div class="inline-block px-2 py-0.5 rounded bg-accent-yellow/20 text-accent-yellowL text-[10px] font-bold tracking-widest mb-2">核心日</div>
+            <p class="text-xs text-accent-yellowL font-semibold tracking-widest mb-2">4月14日 · 周一</p>
+            <h3 class="text-xl font-bold mb-4">市场 × 产研深度对齐</h3>
+            <!-- Mini illustration -->
+            <div class="flex justify-center mb-4 opacity-30">
+              <svg width="80" height="50" viewBox="0 0 80 50" fill="none">
+                <rect x="5" y="8" width="25" height="34" rx="4" stroke="#f59e0b" stroke-width="1.5"/>
+                <rect x="50" y="8" width="25" height="34" rx="4" stroke="#3b82f6" stroke-width="1.5"/>
+                <path d="M30 25 L50 25" stroke="#10b981" stroke-width="2" stroke-dasharray="3 2"/>
+                <polygon points="47,22 50,25 47,28" fill="#10b981"/>
+                <polygon points="33,22 30,25 33,28" fill="#10b981"/>
+              </svg>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <span class="text-xs text-white/30 w-16 flex-shrink-0 pt-0.5">10:00-13:00</span>
+                <p class="text-sm text-white/70">按产线分别讨论 · 双向对齐答疑 · 聚焦"增长"</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-xs text-white/30 w-16 flex-shrink-0 pt-0.5">下午</span>
+                <p class="text-sm text-white/70">自行安排跟不同人深聊沟通 · 整理材料</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-xs text-white/30 w-16 flex-shrink-0 pt-0.5">18:30+</span>
+                <p class="text-sm text-white/70">跟产品团队聚餐</p>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/5">
+              <p class="text-xs text-white/30 mb-2">参与人</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="person-tag bg-accent-green/15 text-accent-greenL">市场全员</span>
+                <span class="person-tag bg-accent-blue/15 text-accent-blueL">产品团队</span>
+                <span class="person-tag bg-accent-yellow/15 text-accent-yellowL">研发团队</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="fade-up fade-up-delay-3">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-4 h-4 rounded-full bg-accent-blue"></div>
+            <span class="text-sm text-accent-blueL font-semibold tracking-widest">DAY 3</span>
+          </div>
+          <div class="glass-card rounded-2xl p-6 h-full border-accent-blue/10">
+            <p class="text-xs text-accent-blueL font-semibold tracking-widest mb-2">4月15日 · 周二</p>
+            <h3 class="text-xl font-bold mb-4">市场内部策略落地</h3>
+            <!-- Mini illustration -->
+            <div class="flex justify-center mb-4 opacity-30">
+              <svg width="80" height="50" viewBox="0 0 80 50" fill="none">
+                <rect x="10" y="10" width="60" height="8" rx="2" stroke="#3b82f6" stroke-width="1.5"/>
+                <rect x="10" y="10" width="35" height="8" rx="2" fill="#3b82f6" fill-opacity="0.4"/>
+                <rect x="10" y="24" width="60" height="8" rx="2" stroke="#3b82f6" stroke-width="1.5"/>
+                <rect x="10" y="24" width="50" height="8" rx="2" fill="#3b82f6" fill-opacity="0.4"/>
+                <rect x="10" y="38" width="60" height="8" rx="2" stroke="#3b82f6" stroke-width="1.5"/>
+                <rect x="10" y="38" width="20" height="8" rx="2" fill="#3b82f6" fill-opacity="0.4"/>
+              </svg>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <span class="text-xs text-white/30 w-16 flex-shrink-0 pt-0.5">9:30-12:30</span>
+                <p class="text-sm text-white/70">内部深化 · Campaign 立项 · 分工确认</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-xs text-white/30 w-16 flex-shrink-0 pt-0.5">下午</span>
+                <p class="text-sm text-white/70">（待定）向产研同步产品营销策略 + Campaign</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-xs text-white/30 w-16 flex-shrink-0 pt-0.5">晚上</span>
+                <p class="text-sm text-white/70">基于个人项目自行安排</p>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/5">
+              <p class="text-xs text-white/30 mb-2">参与人</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="person-tag bg-accent-green/15 text-accent-greenL">市场全员</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-number text-white/20">03 / 08</div>
+  </section>
+
+  <!-- ==================== SLIDE 4: DAY 2 — PARTICIPANTS + INPUT (merged) ==================== -->
+  <section class="slide bg-white text-gray-900 flex items-center" data-slide="3" data-ctx="light">
+    <!-- Illustration: team collaboration -->
+    <div class="illust absolute right-8 top-12 opacity-[0.05] hidden lg:block">
+      <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="50" r="20" stroke="#10b981" stroke-width="2"/>
+        <circle cx="45" cy="130" r="18" stroke="#3b82f6" stroke-width="2"/>
+        <circle cx="155" cy="130" r="18" stroke="#f59e0b" stroke-width="2"/>
+        <path d="M85 65 L58 115" stroke="#64748b" stroke-width="1.5"/>
+        <path d="M115 65 L142 115" stroke="#64748b" stroke-width="1.5"/>
+        <path d="M63 130 L137 130" stroke="#64748b" stroke-width="1.5"/>
+        <text x="100" y="55" text-anchor="middle" fill="#10b981" font-size="16" font-weight="700">M</text>
+        <text x="45" y="135" text-anchor="middle" fill="#3b82f6" font-size="14" font-weight="700">P</text>
+        <text x="155" y="135" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700">R</text>
+      </svg>
+    </div>
+
+    <div class="w-full max-w-6xl mx-auto px-12 md:px-20">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="fade-up w-8 h-[2px] bg-accent-yellow"></span>
+        <p class="fade-up text-sm font-semibold text-accent-yellowD tracking-widest uppercase">Day 2 · 4月14日</p>
+      </div>
+      <h2 class="fade-up fade-up-delay-1 text-4xl md:text-5xl font-bold tracking-tight mb-4">参会人员 & 会前准备</h2>
+      <p class="fade-up fade-up-delay-2 text-gray-400 mb-10">10:00-13:00 按产线分别讨论 · 聚焦核心问题 —— <span class="text-accent-greenD font-semibold">"增长"</span></p>
+
+      <div class="grid md:grid-cols-12 gap-6">
+        <!-- 3 team columns -->
+        <div class="md:col-span-5 grid grid-cols-3 gap-4">
+          <!-- Marketing -->
+          <div class="fade-up fade-up-delay-1 rounded-xl border border-gray-100 p-4">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-7 h-7 rounded-lg bg-green-50 text-accent-green flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+              </div>
+              <h3 class="font-bold text-sm">市场</h3>
+            </div>
+            <div class="space-y-1.5 text-xs text-gray-600">
+              <p>Steven</p><p>Michele</p><p>Kaiyue</p><p>Claire</p><p>Valia</p>
+            </div>
+          </div>
+          <!-- Product -->
+          <div class="fade-up fade-up-delay-2 rounded-xl border border-gray-100 p-4">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-7 h-7 rounded-lg bg-blue-50 text-accent-blue flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              </div>
+              <h3 class="font-bold text-sm">产品</h3>
+            </div>
+            <div class="space-y-1.5 text-xs text-gray-600">
+              <p>宣至 <span class="text-gray-400">CDN</span></p>
+              <p>金磊 <span class="text-gray-400">SCDN</span></p>
+              <p>泓雨 <span class="text-gray-400">云产品</span></p>
+              <p>思凝</p>
+              <p>萍萍</p>
+              <p>东方</p>
+            </div>
+          </div>
+          <!-- R&D -->
+          <div class="fade-up fade-up-delay-3 rounded-xl border border-gray-100 p-4">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-7 h-7 rounded-lg bg-yellow-50 text-accent-yellow flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              </div>
+              <h3 class="font-bold text-sm">研发</h3>
+            </div>
+            <div class="space-y-1.5 text-xs text-gray-600">
+              <p>凯强</p><p>源峰</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-100 text-[10px] text-gray-400">
+              <p><span class="font-medium text-gray-500">记录</span> Valia</p>
+              <p><span class="font-medium text-gray-500">输出</span> Claire</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input section -->
+        <div class="md:col-span-7 grid grid-cols-2 gap-4">
+          <div class="fade-up fade-up-delay-2 rounded-xl border border-blue-100 bg-blue-50/40 p-5">
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-8 h-8 rounded-lg bg-accent-blue/10 text-accent-blue flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              </div>
+              <h4 class="font-bold text-sm text-accent-blueD">产品侧输入</h4>
+            </div>
+            <ul class="space-y-2.5 text-xs text-gray-500">
+              <li class="flex items-start gap-2">
+                <span class="w-1 h-1 rounded-full bg-accent-blue mt-1.5 flex-shrink-0"></span>
+                2026 计划 & Roadmap
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1 h-1 rounded-full bg-accent-blue mt-1.5 flex-shrink-0"></span>
+                跟友商的对比分析
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1 h-1 rounded-full bg-accent-blue mt-1.5 flex-shrink-0"></span>
+                对营销推广的想法和建议
+              </li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-white text-gray-500 text-[10px] font-medium">CDN</span>
+              <span class="px-2 py-0.5 rounded bg-white text-gray-500 text-[10px] font-medium">SCDN</span>
+              <span class="px-2 py-0.5 rounded bg-white text-gray-500 text-[10px] font-medium">ECS</span>
+              <span class="px-2 py-0.5 rounded bg-white text-gray-500 text-[10px] font-medium">其他云产品</span>
+            </div>
+            <p class="mt-3 text-[10px] text-accent-blueD font-medium">13号前发出文档</p>
+          </div>
+
+          <div class="fade-up fade-up-delay-3 rounded-xl border border-green-100 bg-green-50/40 p-5">
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-8 h-8 rounded-lg bg-accent-green/10 text-accent-green flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+              </div>
+              <h4 class="font-bold text-sm text-accent-greenD">市场侧输入</h4>
+            </div>
+            <ul class="space-y-2.5 text-xs text-gray-500">
+              <li class="flex items-start gap-2">
+                <span class="w-1 h-1 rounded-full bg-accent-green mt-1.5 flex-shrink-0"></span>
+                每个产线的推广方法、投入与效果
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1 h-1 rounded-full bg-accent-green mt-1.5 flex-shrink-0"></span>
+                2026 年推广计划
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1 h-1 rounded-full bg-accent-green mt-1.5 flex-shrink-0"></span>
+                转化过程中的卡点分析
+              </li>
+            </ul>
+            <p class="mt-5 text-[10px] text-accent-greenD font-medium">13号前发出文档</p>
+          </div>
+
+          <div class="fade-up fade-up-delay-4 col-span-2 rounded-xl border border-yellow-100 bg-yellow-50/40 px-5 py-3 flex items-center gap-4">
+            <div class="w-8 h-8 rounded-lg bg-accent-yellow/10 text-accent-yellow flex items-center justify-center flex-shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <p class="text-xs text-gray-500">各自汇总对对方的问题，<span class="text-accent-yellowD font-semibold">4月7日前</span> 交换给到对方</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-number text-gray-300">04 / 08</div>
+  </section>
+
+  <!-- ==================== SLIDE 5: DAY 2 — DISCUSSION FLOW + OUTPUT (merged) ==================== -->
+  <section class="slide bg-slate-950 text-white flex items-center grid-bg" data-slide="4" data-ctx="dark">
+    <div class="absolute inset-0">
+      <div class="absolute bottom-0 left-1/3 w-[500px] h-[500px] rounded-full bg-accent-yellow/6 blur-[140px]"></div>
+      <div class="absolute top-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-accent-green/6 blur-[120px]"></div>
+    </div>
+
+    <!-- Illustration: funnel -->
+    <div class="illust absolute right-10 top-1/2 -translate-y-1/2 opacity-[0.08] hidden lg:block float-anim">
+      <svg width="160" height="220" viewBox="0 0 160 220" fill="none">
+        <path d="M10 10 L150 10 L100 100 L100 200 L60 200 L60 100 Z" stroke="#10b981" stroke-width="2" fill="none"/>
+        <line x1="10" y1="10" x2="150" y2="10" stroke="#3b82f6" stroke-width="3"/>
+        <text x="80" y="30" text-anchor="middle" fill="#3b82f6" font-size="10" font-weight="600">线索</text>
+        <line x1="40" y1="60" x2="120" y2="60" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="80" y="78" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="600">讨论</text>
+        <line x1="62" y1="140" x2="98" y2="140" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="80" y="160" text-anchor="middle" fill="#10b981" font-size="10" font-weight="600">转化</text>
+        <circle cx="80" cy="195" r="8" fill="#10b981" fill-opacity="0.3"/>
+        <circle cx="80" cy="195" r="4" fill="#10b981"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-12 md:px-20">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="fade-up w-8 h-[2px] bg-accent-yellow"></span>
+        <p class="fade-up text-sm font-semibold text-accent-yellowL tracking-widest uppercase">Day 2 · Discussion & Output</p>
+      </div>
+      <h2 class="fade-up fade-up-delay-1 text-4xl md:text-5xl font-bold tracking-tight mb-12">讨论流程与输出</h2>
+
+      <!-- 3-step flow -->
+      <div class="grid md:grid-cols-3 gap-5 mb-10">
+        <!-- Step 1 -->
+        <div class="fade-up fade-up-delay-1 glass-card rounded-2xl p-6 border-accent-blue/10">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="flex-shrink-0 w-9 h-9 rounded-full bg-accent-blue text-white flex items-center justify-center font-bold text-sm">1</span>
+            <h3 class="font-bold">输入</h3>
+          </div>
+          <ul class="space-y-3 text-sm text-white/60">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-blueL mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>产品分享文档 <span class="text-xs text-white/30">13号前</span></span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-blueL mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>市场分享文档 <span class="text-xs text-white/30">13号前</span></span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-yellowL mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>双向问题汇总 <span class="text-xs text-white/30">7号前</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="fade-up fade-up-delay-2 glass-card rounded-2xl p-6 border-accent-yellow/15">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="flex-shrink-0 w-9 h-9 rounded-full bg-accent-yellow text-white flex items-center justify-center font-bold text-sm">2</span>
+            <h3 class="font-bold">讨论</h3>
+          </div>
+          <div class="rounded-lg bg-white/5 border border-accent-yellow/15 p-4 mb-3">
+            <p class="text-xs font-semibold text-accent-yellowL mb-2">核心问题</p>
+            <ul class="space-y-2 text-sm text-white/70">
+              <li class="flex items-start gap-2">
+                <span class="text-accent-green font-bold">A</span>
+                如何扩大线索来源？
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-accent-blue font-bold">B</span>
+                如何提升线索转化率？
+              </li>
+            </ul>
+          </div>
+          <p class="text-xs text-white/30">按产线逐一讨论，双向对齐答疑</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="fade-up fade-up-delay-3 glass-card rounded-2xl p-6 border-accent-green/15">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="flex-shrink-0 w-9 h-9 rounded-full bg-accent-green text-white flex items-center justify-center font-bold text-sm">3</span>
+            <h3 class="font-bold">输出</h3>
+          </div>
+          <p class="text-xs text-white/30 mb-3">待 4月15日 市场内部沟通后完善</p>
+          <ul class="space-y-2.5 text-sm text-white/70">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-greenL mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              各产线营销推广核心策略
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-greenL mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              2026 重点 Campaign 立项
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-greenL mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              分工 & Owner + Timeline
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 7-dimension output strip -->
+      <div class="fade-up fade-up-delay-4">
+        <p class="text-xs text-white/30 font-semibold tracking-widest uppercase mb-4">各产线七维输出框架</p>
+        <div class="grid grid-cols-7 gap-2">
+          <div class="glass-card rounded-xl p-3 text-center hover:border-accent-green/20 transition-colors">
+            <p class="text-[10px] text-accent-greenL font-bold tracking-wider mb-0.5">WHO</p>
+            <p class="text-xs text-white/50">目标客户</p>
+          </div>
+          <div class="glass-card rounded-xl p-3 text-center hover:border-accent-blue/20 transition-colors">
+            <p class="text-[10px] text-accent-blueL font-bold tracking-wider mb-0.5">WHY US</p>
+            <p class="text-xs text-white/50">核心卖点</p>
+          </div>
+          <div class="glass-card rounded-xl p-3 text-center hover:border-accent-yellow/20 transition-colors">
+            <p class="text-[10px] text-accent-yellowL font-bold tracking-wider mb-0.5">USE CASE</p>
+            <p class="text-xs text-white/50">重点场景</p>
+          </div>
+          <div class="glass-card rounded-xl p-3 text-center hover:border-accent-green/20 transition-colors">
+            <p class="text-[10px] text-accent-greenL font-bold tracking-wider mb-0.5">LEAD GEN</p>
+            <p class="text-xs text-white/50">获客路径</p>
+          </div>
+          <div class="glass-card rounded-xl p-3 text-center hover:border-accent-blue/20 transition-colors">
+            <p class="text-[10px] text-accent-blueL font-bold tracking-wider mb-0.5">CONVERT</p>
+            <p class="text-xs text-white/50">转化动作</p>
+          </div>
+          <div class="glass-card rounded-xl p-3 text-center hover:border-accent-yellow/20 transition-colors">
+            <p class="text-[10px] text-accent-yellowL font-bold tracking-wider mb-0.5">TOP 3</p>
+            <p class="text-xs text-white/50">重点动作</p>
+          </div>
+          <div class="glass-card rounded-xl p-3 text-center hover:border-accent-green/20 transition-colors">
+            <p class="text-[10px] text-accent-greenL font-bold tracking-wider mb-0.5">OWNER</p>
+            <p class="text-xs text-white/50">负责人+时间</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-number text-white/20">05 / 08</div>
+  </section>
+
+  <!-- ==================== SLIDE 6: DAY 2 — PRODUCT LINES (new merged slide) ==================== -->
+  <section class="slide bg-white text-gray-900 flex items-center" data-slide="5" data-ctx="light">
+    <!-- Illustration: product blocks -->
+    <div class="illust absolute left-6 bottom-10 opacity-[0.05] hidden lg:block">
+      <svg width="180" height="180" viewBox="0 0 180 180" fill="none">
+        <rect x="10" y="10" width="70" height="50" rx="8" stroke="#3b82f6" stroke-width="2"/>
+        <text x="45" y="40" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="600">CDN</text>
+        <rect x="100" y="10" width="70" height="50" rx="8" stroke="#10b981" stroke-width="2"/>
+        <text x="135" y="40" text-anchor="middle" fill="#10b981" font-size="12" font-weight="600">SCDN</text>
+        <rect x="10" y="80" width="70" height="50" rx="8" stroke="#f59e0b" stroke-width="2"/>
+        <text x="45" y="110" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="600">ECS</text>
+        <rect x="100" y="80" width="70" height="50" rx="8" stroke="#64748b" stroke-width="2"/>
+        <text x="135" y="105" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">Cloud</text>
+        <text x="135" y="117" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">Products</text>
+        <path d="M80 35 L100 35" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+        <path d="M45 60 L45 80" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+        <path d="M80 105 L100 105" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+        <path d="M135 60 L135 80" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+      </svg>
+    </div>
+
+    <div class="w-full max-w-6xl mx-auto px-12 md:px-20">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="fade-up w-8 h-[2px] bg-accent-yellow"></span>
+        <p class="fade-up text-sm font-semibold text-accent-yellowD tracking-widest uppercase">Day 2 · By Product Line</p>
+      </div>
+      <h2 class="fade-up fade-up-delay-1 text-4xl md:text-5xl font-bold tracking-tight mb-4">按产线对齐框架</h2>
+      <p class="fade-up fade-up-delay-2 text-gray-400 mb-10">每条产线围绕以下框架完成双向对齐</p>
+
+      <div class="grid md:grid-cols-4 gap-5 mb-10">
+        <div class="fade-up fade-up-delay-1 rounded-xl border-2 border-blue-100 p-5 hover:shadow-lg hover:shadow-blue-50 transition-all">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-blue-100 text-accent-blue flex items-center justify-center font-bold text-sm">C</div>
+            <div>
+              <h3 class="font-bold text-sm">CDN</h3>
+              <p class="text-[10px] text-gray-400">宣至</p>
+            </div>
+          </div>
+          <!-- mini growth chart illustration -->
+          <div class="flex justify-center mb-3">
+            <svg width="90" height="40" viewBox="0 0 90 40" fill="none">
+              <polyline points="5,35 20,28 35,30 50,18 65,15 80,8" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="80" cy="8" r="3" fill="#3b82f6"/>
+              <line x1="5" y1="38" x2="85" y2="38" stroke="#e2e8f0" stroke-width="1"/>
+            </svg>
+          </div>
+          <ul class="space-y-1.5 text-[11px] text-gray-500">
+            <li>2026 计划 & Roadmap</li>
+            <li>友商对比分析</li>
+            <li>推广方法 & 效果</li>
+            <li>营销推广建议</li>
+          </ul>
+        </div>
+
+        <div class="fade-up fade-up-delay-2 rounded-xl border-2 border-green-100 p-5 hover:shadow-lg hover:shadow-green-50 transition-all">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-green-100 text-accent-green flex items-center justify-center font-bold text-sm">S</div>
+            <div>
+              <h3 class="font-bold text-sm">SCDN</h3>
+              <p class="text-[10px] text-gray-400">金磊</p>
+            </div>
+          </div>
+          <div class="flex justify-center mb-3">
+            <svg width="90" height="40" viewBox="0 0 90 40" fill="none">
+              <polyline points="5,32 20,25 35,27 50,15 65,12 80,5" stroke="#10b981" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="80" cy="5" r="3" fill="#10b981"/>
+              <line x1="5" y1="38" x2="85" y2="38" stroke="#e2e8f0" stroke-width="1"/>
+            </svg>
+          </div>
+          <ul class="space-y-1.5 text-[11px] text-gray-500">
+            <li>2026 计划 & Roadmap</li>
+            <li>友商对比分析</li>
+            <li>推广方法 & 效果</li>
+            <li>营销推广建议</li>
+          </ul>
+        </div>
+
+        <div class="fade-up fade-up-delay-3 rounded-xl border-2 border-yellow-100 p-5 hover:shadow-lg hover:shadow-yellow-50 transition-all">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-yellow-100 text-accent-yellow flex items-center justify-center font-bold text-sm">E</div>
+            <div>
+              <h3 class="font-bold text-sm">ECS</h3>
+              <p class="text-[10px] text-gray-400">泓雨</p>
+            </div>
+          </div>
+          <div class="flex justify-center mb-3">
+            <svg width="90" height="40" viewBox="0 0 90 40" fill="none">
+              <polyline points="5,30 20,28 35,22 50,20 65,14 80,10" stroke="#f59e0b" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="80" cy="10" r="3" fill="#f59e0b"/>
+              <line x1="5" y1="38" x2="85" y2="38" stroke="#e2e8f0" stroke-width="1"/>
+            </svg>
+          </div>
+          <ul class="space-y-1.5 text-[11px] text-gray-500">
+            <li>2026 计划 & Roadmap</li>
+            <li>友商对比分析</li>
+            <li>推广方法 & 效果</li>
+            <li>营销推广建议</li>
+          </ul>
+        </div>
+
+        <div class="fade-up fade-up-delay-4 rounded-xl border-2 border-gray-200 p-5 hover:shadow-lg hover:shadow-gray-50 transition-all">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-gray-100 text-gray-500 flex items-center justify-center font-bold text-sm">+</div>
+            <div>
+              <h3 class="font-bold text-sm">其他云产品</h3>
+              <p class="text-[10px] text-gray-400">泓雨</p>
+            </div>
+          </div>
+          <div class="flex justify-center mb-3">
+            <svg width="90" height="40" viewBox="0 0 90 40" fill="none">
+              <polyline points="5,33 20,30 35,28 50,22 65,18 80,12" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="80" cy="12" r="3" fill="#94a3b8"/>
+              <line x1="5" y1="38" x2="85" y2="38" stroke="#e2e8f0" stroke-width="1"/>
+            </svg>
+          </div>
+          <ul class="space-y-1.5 text-[11px] text-gray-500">
+            <li>2026 计划 & Roadmap</li>
+            <li>友商对比分析</li>
+            <li>推广方法 & 效果</li>
+            <li>营销推广建议</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Afternoon & Evening -->
+      <div class="fade-up fade-up-delay-4 grid md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-gray-50 border border-gray-100 px-5 py-3 flex items-center gap-3">
+          <svg class="w-5 h-5 text-accent-blue flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="text-xs text-gray-500"><span class="font-semibold text-gray-700">下午：</span>自行安排跟不同人深聊沟通，各自整理</p>
+        </div>
+        <div class="rounded-xl bg-gray-50 border border-gray-100 px-5 py-3 flex items-center gap-3">
+          <svg class="w-5 h-5 text-accent-yellow flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="text-xs text-gray-500"><span class="font-semibold text-gray-700">18:30+：</span>跟产品团队聚餐</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-number text-gray-300">06 / 08</div>
+  </section>
+
+  <!-- ==================== SLIDE 7: DAY 3 ==================== -->
+  <section class="slide bg-slate-950 text-white flex items-center grid-bg" data-slide="6" data-ctx="dark">
+    <div class="absolute inset-0">
+      <div class="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-accent-blue/8 blur-[120px]"></div>
+    </div>
+
+    <!-- Illustration: checklist / rocket -->
+    <div class="illust absolute right-12 bottom-16 opacity-[0.08] hidden lg:block float-anim-slow">
+      <svg width="140" height="180" viewBox="0 0 140 180" fill="none">
+        <path d="M70 10 C70 10 30 50 30 100 C30 130 50 155 70 170 C90 155 110 130 110 100 C110 50 70 10 70 10Z" stroke="#10b981" stroke-width="2" fill="none"/>
+        <circle cx="70" cy="90" r="15" stroke="#3b82f6" stroke-width="2"/>
+        <path d="M63 90 L68 95 L78 85" stroke="#3b82f6" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M55 155 L40 175" stroke="#f59e0b" stroke-width="2"/>
+        <path d="M85 155 L100 175" stroke="#f59e0b" stroke-width="2"/>
+        <path d="M70 160 L70 180" stroke="#f59e0b" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-12 md:px-20">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="fade-up w-8 h-[2px] bg-accent-blue"></span>
+        <p class="fade-up text-sm font-semibold text-accent-blueL tracking-widest uppercase">Day 3 · 4月15日 上午 9:30-12:30</p>
+      </div>
+      <h2 class="fade-up fade-up-delay-1 text-4xl md:text-5xl font-bold tracking-tight mb-4">市场内部策略落地</h2>
+      <p class="fade-up fade-up-delay-2 text-white/40 mb-12">参会人：Steven, Michele, Kaiyue, Claire, Valia</p>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-10">
+        <!-- Prep -->
+        <div class="fade-up fade-up-delay-1 glass-card rounded-2xl p-6 border-accent-blue/10 hover:border-accent-blue/25 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-accent-blue/15 text-accent-blueL flex items-center justify-center mb-5">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-4">会前准备</h3>
+          <ul class="space-y-3 text-sm text-white/50">
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-blue mt-1.5 flex-shrink-0"></span>
+              <span>2026 重点 Campaign 计划<br/><span class="text-xs text-white/30">Claire 于 4月8日前发出一版</span></span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-blue mt-1.5 flex-shrink-0"></span>
+              <span>结合 14 日讨论内容的思考和优化计划<br/><span class="text-xs text-white/30">15日会前发出</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Discuss -->
+        <div class="fade-up fade-up-delay-2 glass-card rounded-2xl p-6 border-accent-yellow/10 hover:border-accent-yellow/25 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-accent-yellow/15 text-accent-yellowL flex items-center justify-center mb-5">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-4">讨论环节</h3>
+          <ul class="space-y-3 text-sm text-white/50">
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-yellow mt-1.5 flex-shrink-0"></span>
+              <span>自己负责部分的思考与优化计划</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-yellow mt-1.5 flex-shrink-0"></span>
+              <span>团队工作内容优化点<br/><span class="text-xs text-white/30">不限板块，不限负责人</span></span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-yellow mt-1.5 flex-shrink-0"></span>
+              <span>2026 重点 Campaign 立项</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-yellow mt-1.5 flex-shrink-0"></span>
+              <span>各项目分工、项目负责人</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Output -->
+        <div class="fade-up fade-up-delay-3 rounded-2xl p-6 bg-accent-green/10 border border-accent-green/20">
+          <div class="w-10 h-10 rounded-xl bg-accent-green text-white flex items-center justify-center mb-5">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-4 text-accent-greenL">会议输出</h3>
+          <ul class="space-y-3 text-sm text-white/70">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-greenL mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span class="font-medium">市场目标</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-greenL mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span class="font-medium">按 Campaign：计划、路径、负责人</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-accent-greenL mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span class="font-medium">按产线：计划、路径</span>
+            </li>
+          </ul>
+          <div class="mt-5 pt-4 border-t border-accent-green/15">
+            <p class="text-xs text-accent-greenL/70">会后与产品团队共享</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom notes -->
+      <div class="fade-up fade-up-delay-4 grid md:grid-cols-2 gap-4">
+        <div class="glass-card rounded-xl px-5 py-3 flex items-center gap-3">
+          <svg class="w-4 h-4 text-accent-yellow flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="text-xs text-white/40"><span class="text-white/60 font-medium">14日下午（待定）</span> 向产研同步产品营销策略 + 2026 Campaign</p>
+        </div>
+        <div class="glass-card rounded-xl px-5 py-3 flex items-center gap-3">
+          <svg class="w-4 h-4 text-accent-blue flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="text-xs text-white/40"><span class="text-white/60 font-medium">15日下午 & 晚上</span> 基于各自负责项目自行安排</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-number text-white/20">07 / 08</div>
+  </section>
+
+  <!-- ==================== SLIDE 8: SUMMARY ==================== -->
+  <section class="slide bg-white text-gray-900 flex items-center" data-slide="7" data-ctx="light">
+    <!-- Illustration: milestone flag -->
+    <div class="illust absolute right-10 top-16 opacity-[0.05] hidden lg:block">
+      <svg width="150" height="150" viewBox="0 0 150 150" fill="none">
+        <line x1="30" y1="20" x2="30" y2="140" stroke="#10b981" stroke-width="3"/>
+        <path d="M30 20 L120 35 L30 55 Z" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2"/>
+        <circle cx="30" cy="20" r="5" fill="#10b981"/>
+        <circle cx="30" cy="75" r="4" fill="#3b82f6"/>
+        <circle cx="30" cy="105" r="4" fill="#f59e0b"/>
+        <circle cx="30" cy="135" r="4" fill="#10b981"/>
+        <line x1="40" y1="75" x2="130" y2="75" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="40" y1="105" x2="130" y2="105" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="40" y1="135" x2="130" y2="135" stroke="#10b981" stroke-width="1" stroke-dasharray="4 3"/>
+      </svg>
+    </div>
+
+    <div class="w-full max-w-5xl mx-auto px-12 md:px-20">
+      <div class="text-center mb-12">
+        <div class="flex items-center justify-center gap-3 mb-3">
+          <span class="fade-up w-8 h-[2px] bg-accent-green"></span>
+          <p class="fade-up text-sm font-semibold text-accent-greenD tracking-widest uppercase">Summary</p>
+          <span class="fade-up w-8 h-[2px] bg-accent-green"></span>
+        </div>
+        <h2 class="fade-up fade-up-delay-1 text-4xl md:text-5xl font-bold tracking-tight">关键时间节点</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5 mb-12">
+        <div class="fade-up fade-up-delay-1 rounded-2xl border-2 border-red-100 bg-red-50/30 p-5 flex items-start gap-4">
+          <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-red-100 text-red-500 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs text-red-500 font-semibold tracking-widest mb-0.5">4月7日（周一）</p>
+            <p class="text-sm text-gray-600">双向问题汇总交换截止</p>
+          </div>
+        </div>
+
+        <div class="fade-up fade-up-delay-2 rounded-2xl border-2 border-yellow-100 bg-yellow-50/30 p-5 flex items-start gap-4">
+          <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-yellow-100 text-accent-yellow flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs text-accent-yellowD font-semibold tracking-widest mb-0.5">4月8日（周二）</p>
+            <p class="text-sm text-gray-600">Claire 发出 2026 重点 Campaign 计划 V1</p>
+          </div>
+        </div>
+
+        <div class="fade-up fade-up-delay-3 rounded-2xl border-2 border-blue-100 bg-blue-50/30 p-5 flex items-start gap-4">
+          <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-blue-100 text-accent-blue flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs text-accent-blueD font-semibold tracking-widest mb-0.5">4月13日前（周日前）</p>
+            <p class="text-sm text-gray-600">产品 & 市场双方分享文档发出</p>
+          </div>
+        </div>
+
+        <div class="fade-up fade-up-delay-4 rounded-2xl border-2 border-green-100 bg-green-50/30 p-5 flex items-start gap-4">
+          <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-green-100 text-accent-green flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <p class="text-xs text-accent-greenD font-semibold tracking-widest mb-0.5">4月13-15日</p>
+            <p class="text-sm text-gray-600">三日闭门工作会议</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up fade-up-delay-4 text-center">
+        <div class="inline-flex items-center gap-3 rounded-full border border-gray-200 bg-gray-50 px-8 py-4">
+          <div class="w-3 h-3 rounded-full bg-accent-green animate-pulse"></div>
+          <p class="text-gray-500 text-sm">让我们一起推动 <span class="text-gray-900 font-semibold">2026 市场增长策略</span> 落地</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-number text-gray-300">08 / 08</div>
+  </section>
+
+  <!-- ========================== JAVASCRIPT ========================== -->
+  <script>
+    (function () {
+      const slides = document.querySelectorAll('.slide');
+      const totalSlides = slides.length;
+
+      const navContainer = document.getElementById('navDots');
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'nav-dot';
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.addEventListener('click', () => {
+          slides[i].scrollIntoView({ behavior: 'smooth' });
+        });
+        navContainer.appendChild(dot);
+      });
+      const dots = navContainer.querySelectorAll('.nav-dot');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const slide = entry.target;
+            const idx = parseInt(slide.dataset.slide, 10);
+            const ctx = slide.dataset.ctx;
+
+            if (entry.isIntersecting) {
+              slide.querySelectorAll('.fade-up').forEach((el) => el.classList.add('visible'));
+
+              dots.forEach((d, di) => {
+                d.classList.toggle('active', di === idx);
+                d.classList.remove('dark-ctx', 'light-ctx');
+                d.classList.add(ctx === 'dark' ? 'dark-ctx' : 'light-ctx');
+              });
+
+              const progress = ((idx + 1) / totalSlides) * 100;
+              document.getElementById('progressBar').style.width = progress + '%';
+            }
+          });
+        },
+        { threshold: 0.55 }
+      );
+
+      slides.forEach((s) => observer.observe(s));
+
+      document.addEventListener('keydown', (e) => {
+        const current = [...slides].findIndex((s) => {
+          const rect = s.getBoundingClientRect();
+          return rect.top >= -window.innerHeight / 2 && rect.top <= window.innerHeight / 2;
+        });
+        if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          if (current < totalSlides - 1) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          if (current > 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
